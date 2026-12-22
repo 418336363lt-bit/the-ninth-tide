@@ -1,0 +1,20 @@
+/* The Ninth Tide: page shell. The room itself is drawn on the canvas so the
+   inventory, keypad and dial share one art direction with the walls. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #05080a; height: 100%; }
+body {
+  display: grid; place-items: center; min-height: 100vh; overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif; color: #cfe3dd;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #10202a 0%, #05080a 62%),
+    #05080a;
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+#room {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: #0a1418; cursor: crosshair; touch-action: manipulation;
+  box-shadow: 0 30px 90px rgba(0,0,0,.85), 0 0 0 1px #1d3338;
+}
+#fallback { display: none; text-align: center; letter-spacing: .04em; }
+body.no-canvas #fallback { display: block; }
+body.no-canvas #room { display: none; }
